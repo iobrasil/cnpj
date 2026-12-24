@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Consulta de CNPJ · IOBrasil</title>
+    <link rel="stylesheet" href="/app.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg width="30" height="30" aria-hidden="true" viewBox="0 0 32 32">
+            <rect x="2" y="3" width="6" height="26" rx="2" fill="currentColor" />
+            <rect x="12" y="3" width="18" height="26" rx="8" fill="#08725b" />
+            <rect x="18" y="9" width="6" height="14" rx="3" fill="#fff" />
+          </svg>
+          IOBrasil
+        </div>
+        <div id="base" class="muted">Verificando a base…</div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="title">
+        <h1>Consulta de CNPJ</h1>
+        <span class="tag" id="demo" hidden>Dados fictícios</span>
+      </div>
+      <nav aria-label="Tipo de consulta">
+        <button data-view="lookup" aria-pressed="true">Por CNPJ</button>
+        <button data-view="find" aria-pressed="false">Por filtros</button>
+        <button data-view="batch" aria-pressed="false">Triagem em lote</button>
+      </nav>
+      <form id="lookup">
+        <div class="line">
+          <label class="field">
+            <span class="sr">CNPJ do estabelecimento</span>
+            <input
+              id="cnpj"
+              placeholder="CNPJ numérico ou alfanumérico"
+              maxlength="24"
+              autocomplete="off"
+              spellcheck="false"
+              required
+            />
+          </label>
+          <button class="primary">Consultar</button>
+        </div>
+        <div id="examples" hidden>
+          Exemplos
+          <button type="button" data-id="00123456000149">Matriz</button>
+          <button type="button" data-id="00123456000220">Filial</button>
+          <button type="button" data-id="12ABC34501DE35">Alfanumérico</button>
+        </div>
+      </form>
+      <form id="find" hidden>
+        <div class="fields">
+          <label>
+            Razão social ou nome fantasia
+            <input name="nome" placeholder="Começa com…" minlength="3" maxlength="150" />
+          </label>
+          <label>
+            CNAE
+            <input name="cnae" placeholder="7 dígitos" maxlength="7" inputmode="numeric" />
+          </label>
+          <label>
+            UF
+            <input name="uf" maxlength="2" placeholder="Todas" />
+          </label>
+          <label>
+            Município da Receita
+            <input name="municipio" placeholder="4 dígitos" maxlength="4" inputmode="numeric" />
+          </label>
+          <label>
+            Situação
+            <select name="situacao">
+              <option value="">Todas</option>
+              <option value="02">Ativa</option>
+              <option value="03">Suspensa</option>
+              <option value="04">Inapta</option>
+              <option value="08">Baixada</option>
+              <option value="01">Nula</option>
+            </select>
+          </label>
+          <label>
+            Porte
+            <select name="porte">
+              <option value="">Todos</option>
+              <option value="01">Microempresa</option>
+              <option value="03">Pequeno porte</option>
+              <option value="05">Demais</option>
+              <option value="00">Não informado</option>
+            </select>
+          </label>
+          <label>
+            Abertura de
+            <input name="abertura_de" type="date" />
+          </label>
+          <label>
+            Abertura até
+            <input name="abertura_ate" type="date" />
+          </label>
+        </div>
+        <div class="actions">
+          <button class="primary">Buscar empresas</button>
+          <button type="reset">Limpar filtros</button>
+        </div>
+      </form>
+      <form id="batch" hidden>
+        <label>
+          Até 20 CNPJs distintos, um por linha
+          <textarea id="ids" rows="4" required maxlength="520" spellcheck="false"></textarea>
+        </label>
+        <button class="primary">Consultar lote</button>
+      </form>
+      <div id="message" role="status"></div>
+      <section id="result" aria-label="Resultado da consulta" hidden></section>
+      <details id="raw" hidden>
+        <summary>Resposta da API em JSON</summary>
+        <pre></pre>
+      </details>
+    </main>
+    <footer class="wrap">Consulta informativa. A ausência de ocorrências não comprova regularidade.</footer>
+  </body>
+</html>
