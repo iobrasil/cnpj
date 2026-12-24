@@ -25,3 +25,17 @@ go.work.sum
 .env
 
 *.prof
+
+# Local registry, data archives and executables
+/data/
+/dados/
+/coleta/
+/downloads/
+/bin/
+*.sqlite
+*.sqlite-*
+*.zip
+*.jsonl
+/server
+/import
+/enrich
